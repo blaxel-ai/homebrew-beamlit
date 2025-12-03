@@ -13,8 +13,8 @@ class Beamlit < Formula
       sha256 "8be70482659e562dc832ec5df70b412ee71ee8c79ea248e0c0d16c786d64c479"
 
       def install
-        bin.install "beamlit"
-        bin.install_symlink "beamlit" => "bl"
+        bin.install "blaxel"
+        bin.install_symlink "blaxel" => "beamlit"
       end
     end
     if Hardware::CPU.arm?
@@ -22,8 +22,8 @@ class Beamlit < Formula
       sha256 "fa9e6ebd2ae4eeeda7c0608e563b7a0729e389d930452d43780e670f1bf17e16"
 
       def install
-        bin.install "beamlit"
-        bin.install_symlink "beamlit" => "bl"
+        bin.install "blaxel"
+        bin.install_symlink "blaxel" => "beamlit"
       end
     end
   end
@@ -33,14 +33,16 @@ class Beamlit < Formula
       url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.63/blaxel_Linux_x86_64.tar.gz"
       sha256 "0b1d99c5a01f013178faffadfda7310600435356593a1216d7670f15f86c50ec"
       def install
-        bin.install "beamlit"
+        bin.install "blaxel"
+        bin.install_symlink "blaxel" => "beamlit"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
       url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.63/blaxel_Linux_arm64.tar.gz"
       sha256 "d6f5f1d3a5dc3dad0a0ce72b5d70b919c8d1f3335016a7a8672daa3d4f492ff9"
       def install
-        bin.install "beamlit"
+        bin.install "blaxel"
+        bin.install_symlink "blaxel" => "beamlit"
       end
     end
   end
@@ -50,7 +52,7 @@ class Beamlit < Formula
     return if ENV["CI"] || ENV["GITHUB_ACTIONS"] || ENV["GITLAB_CI"] || ENV["CIRCLECI"] || ENV["TRAVIS"] || ENV["JENKINS_URL"] || ENV["BUILDKITE"]
     return unless $stdin.tty?
 
-    config_dir = File.join(Dir.home, ".blaxel")
+    config_dir = File.join(Dir.home, ".beamlit")
     config_file = File.join(config_dir, "config.yaml")
 
     # Check if tracking is already configured
@@ -59,7 +61,7 @@ class Beamlit < Formula
     end
 
     # Prompt user for tracking consent
-    print "\nDo you want to enable tracking to help improve Blaxel? [Y/n] "
+    print "\nDo you want to enable tracking to help improve Beamlit? [Y/n] "
     response = $stdin.gets.to_s.strip.downcase
 
     # Create config directory if needed
@@ -76,7 +78,7 @@ class Beamlit < Formula
     end
 
     if tracking_value == "true"
-      puts "✓ Tracking enabled. Thank you for helping improve Blaxel!"
+      puts "✓ Tracking enabled. Thank you for helping improve Beamlit!"
     else
       puts "✓ Tracking disabled."
     end
@@ -84,7 +86,7 @@ class Beamlit < Formula
 
   def caveats
     <<~EOS
-      Blaxel is a tool to ship AI agents that never slack.
+      Beamlit is a tool to ship AI agents that never slack.
     EOS
   end
 end
